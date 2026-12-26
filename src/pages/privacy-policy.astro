@@ -1,0 +1,118 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { SITE } from '../config';
+
+const updated = new Date(SITE.policyUpdated + 'T00:00:00Z').toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric', timeZone: 'UTC' });
+
+const contact = SITE.supportFormUrl || (SITE.supportEmail && `mailto:${SITE.supportEmail}`);
+const toc = [
+  ['introduction', 'Introduction'],
+  ['summary', 'In short'],
+  ['statements', 'Your statements'],
+  ['stored', 'What the app keeps on your Mac'],
+  ['feedback', 'Feedback'],
+  ['apple', 'Apple'],
+  ['website', 'This website'],
+  ['choices', 'Your choices'],
+  ['children', 'Children'],
+  ['changes', 'Changes and contact'],
+];
+---
+<MainLayout
+  title="Privacy Policy"
+  description="BalanceProof collects no data. Statements are processed on your Mac, with no accounts, analytics, advertising or tracking."
+>
+  <section class="top">
+    <div class="wrap narrow">
+      <p class="eyebrow">Legal</p>
+      <h1>Privacy Policy</h1>
+      <p class="meta">Last updated: <time datetime={SITE.policyUpdated}>{updated}</time></p>
+    </div>
+  </section>
+
+  <div class="wrap narrow body">
+    <nav class="toc" aria-label="Table of contents">
+      <h2>Contents</h2>
+      <ol>{toc.map(([id, label]) => <li><a href={`#${id}`}>{label}</a></li>)}</ol>
+    </nav>
+
+    <section id="introduction">
+      <h2>Introduction</h2>
+      <p>This policy explains how {SITE.owner} (“we”, “us”) handles information when you use the BalanceProof app for Mac and this website.</p>
+    </section>
+
+    <section id="summary">
+      <h2>In short</h2>
+      <p>BalanceProof does not collect data. Your files never leave your Mac. There are no accounts, analytics, advertising or tracking.</p>
+    </section>
+
+    <section id="statements">
+      <h2>Your statements</h2>
+      <ul>
+        <li>Statements are read and checked on your Mac. The app does not upload them, and we cannot see them.</li>
+        <li>The app can only read the files and folders you open or drop on it, and it only saves where you choose.</li>
+        <li>Passwords for protected PDFs are used to open the file and are not saved.</li>
+        <li>Temporary files are removed when you close a statement or quit.</li>
+      </ul>
+    </section>
+
+    <section id="stored">
+      <h2>What the app keeps on your Mac</h2>
+      <ul>
+        <li><strong>Settings.</strong> For example your language, your export choices and whether you have seen the tour.</li>
+        <li><strong>Templates you save.</strong> They describe the layout of a statement only, not transactions or account numbers.</li>
+        <li><strong>Files you export.</strong> They are saved where you choose and are yours to manage.</li>
+      </ul>
+    </section>
+
+    <section id="feedback">
+      <h2>Feedback</h2>
+      <p>“Send Feedback” in the app opens a draft in your own mail app that contains the app version. Nothing is sent unless you send it. If you write to us, we use your message and address only to answer you. Please do not send real statements.</p>
+    </section>
+
+    <section id="apple">
+      <h2>Apple</h2>
+      <p>The app is distributed through the Mac App Store. Apple may collect information about downloads, ratings and crashes under its own privacy policy and your system settings.</p>
+    </section>
+
+    <section id="website">
+      <h2>This website</h2>
+      <p>This is a static site. It has no forms or accounts, and it does not set cookies or load analytics or advertising trackers. It is hosted on GitHub Pages, and GitHub may log technical data such as IP addresses under its own privacy statement.</p>
+    </section>
+
+    <section id="choices">
+      <h2>Your choices</h2>
+      <p>We hold no personal data from the app, so there is nothing for us to export or delete. You can delete templates and exported files at any time. To remove the app and its settings, delete the app and its data from your Mac.</p>
+    </section>
+
+    <section id="children">
+      <h2>Children</h2>
+      <p>BalanceProof is intended for people who do bookkeeping and is not directed to children.</p>
+    </section>
+
+    <section id="changes">
+      <h2>Changes and contact</h2>
+      <p>If this policy changes, the new version appears on this page with a new date. {contact && <>For questions, <a href={contact}>contact support</a>.</>}</p>
+    </section>
+
+  </div>
+</MainLayout>
+
+<style>
+  .top{padding:64px 0 24px}
+  .narrow{max-width:760px}
+  .top .narrow{display:grid;gap:14px}
+  .meta{color:var(--muted);margin:0}
+  .body{padding-bottom:72px}
+  .toc{background:var(--tint);border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;margin:16px 0 40px}
+  .toc h2{font-size:1.1rem;margin-bottom:10px}
+  .toc ol{margin:0;padding-inline-start:22px;display:grid;gap:4px;columns:2;column-gap:32px}
+  .toc a{display:inline-block;padding:4px 0}
+  section{scroll-margin-top:84px;margin-bottom:36px}
+  section h2{font-size:1.5rem;margin-bottom:12px}
+  section p,section li{color:var(--muted)}
+  section p+p,section p+ul{margin-top:12px}
+  section ul{padding-inline-start:22px;display:grid;gap:8px;margin:0}
+  section strong{color:var(--ink)}
+  @media (max-width:600px){.toc ol{columns:1}}
+</style>

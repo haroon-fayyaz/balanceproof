@@ -1,0 +1,105 @@
+---
+import MainLayout from '../layouts/MainLayout.astro';
+import { SITE, url } from '../config';
+
+const faqs = [
+  ['Which Macs are supported?', 'Macs with macOS 14 or later, with Apple silicon or Intel.'],
+  ['Which statements can it read?', 'Bank and credit card statements in PDF, as text or as scans. Statements with English headings and amounts with two decimals are read automatically. For other layouts you set the columns once and can save them as a template.'],
+  ['Are my statements uploaded?', 'No. Your files never leave your Mac. Statements are read and checked on your Mac, and there is no account.'],
+  ['What does “Verified” mean?', 'All balance checks ran and the figures on the statement agree with each other. It does not prove that a statement is genuine. Check important figures against your bank.'],
+  ['What does “Not verifiable” mean?', 'A check could not run, usually because the opening or closing balance was not found. You can type the missing values under Statement details. The report shows which values were typed by hand.'],
+  ['Can I export a statement that is not verified?', 'Yes. The app asks you to confirm first.'],
+  ['Which files can I export?', 'CSV, a CSV laid out for Xero or QuickBooks, XLSX and OFX.'],
+  ['Does it delete duplicates?', 'No. Possible duplicates are flagged so that you can decide.'],
+  ['What does it cost?', 'The app is free, with every feature included.'],
+];
+
+const fixes = [
+  ['No transactions were found', ['Set the columns by hand on the statement page, then save them as a template for the next statement.', 'Check that the PDF is a statement with a table of transactions, not a letter or a summary.']],
+  ['The balances do not add up', ['Look at the flagged rows first, and compare them with the original page.', 'Correct the row. The balances are checked again after each change.']],
+  ['A scan is read badly', ['Scan straight and at 300 dpi or more, or ask the bank for the original PDF.', 'Select the area on the page and read it again.']],
+  ['The PDF asks for a password', ['Enter the password your bank uses for its statements. It opens the file and is not saved.']],
+];
+
+const usage = [
+  'Drop a statement PDF on the window. To look around first, choose “Try the sample”.',
+  'Check the result. Flagged rows are the ones to look at.',
+  'Correct rows if needed, next to the original page.',
+  'Choose Export and save a CSV, XLSX or OFX file.',
+];
+const contact = SITE.supportFormUrl || (SITE.supportEmail && `mailto:${SITE.supportEmail}`);
+---
+<MainLayout
+  title="Support"
+  description="Help with BalanceProof for Mac: supported statements, balance checks, exports, passwords and scans, with basic troubleshooting steps."
+>
+  <section class="top">
+    <div class="wrap">
+      <p class="eyebrow">Support</p>
+      <h1>How can we help?</h1>
+      <p class="lead">Find answers about reading statements, balance checks and exports.</p>
+      {contact && <p><a class="btn btn-primary" href={contact}>Contact support</a></p>}
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap narrow">
+      <h2>Getting started</h2>
+      <ol class="how">{usage.map((u) => <li>{u}</li>)}</ol>
+    </div>
+  </section>
+
+  <section class="sec alt">
+    <div class="wrap narrow">
+      <h2>Frequently asked questions</h2>
+      <div class="faq">
+        {faqs.map(([q, a]) => (
+          <details>
+            <summary>{q}</summary>
+            <p>{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="wrap narrow">
+      <h2>Troubleshooting</h2>
+      <div class="fixes">
+        {fixes.map(([t, items]) => (
+          <article>
+            <h3>{t}</h3>
+            <ul>{(items as string[]).map((i) => <li>{i}</li>)}</ul>
+          </article>
+        ))}
+      </div>
+      <p class="note">
+        {contact && <>Need more help? <a href={contact}>Contact support</a>. </>}
+        Never send a real statement: remove names, account numbers and amounts first, or describe the layout instead.
+        See the <a href={url('/privacy-policy')}>Privacy Policy</a> for how your data is handled.
+      </p>
+    </div>
+  </section>
+</MainLayout>
+
+<style>
+  .top{padding:64px 0 40px;background:radial-gradient(800px 300px at 80% -20%,var(--tint),transparent 70%)}
+  .top .wrap{display:grid;gap:16px;max-width:760px}
+  .lead{color:var(--muted);font-size:1.1rem}
+  .sec{padding:56px 0}
+  .alt{background:var(--tint);border-block:1px solid var(--line)}
+  .narrow{max-width:760px}
+  h2{margin-bottom:24px}
+  .how{display:grid;gap:12px;padding-inline-start:24px;color:var(--muted)}
+  .faq{display:grid;gap:10px}
+  details{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:0 20px}
+  summary{cursor:pointer;font-weight:600;padding:16px 0;min-height:48px;list-style-position:outside}
+  details[open] summary{color:var(--deep)}
+  details p{padding-bottom:18px;color:var(--muted)}
+  .fixes{display:grid;gap:16px}
+  .fixes article{border:1px solid var(--line);border-radius:var(--r);padding:20px 24px;background:var(--surface)}
+  .fixes h3{margin-bottom:8px}
+  .fixes ul{margin:0;padding-inline-start:20px;color:var(--muted);display:grid;gap:6px}
+  .note{margin-top:28px;color:var(--muted)}
+</style>
